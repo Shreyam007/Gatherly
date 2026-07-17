@@ -1,0 +1,198 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --bg-base: #0B0A14;
+    --bg-elevated: #110E23;
+    --card-bg: #1A152E;
+    --card-bg-alt: #241D3F;
+    --border-subtle: #3A3066;
+    --primary: #8B5CF6;
+    --primary-light: #C084FC;
+    --primary-glow: rgba(139, 92, 246, 0.55);
+    --text-primary: #F9F8FD;
+    --text-secondary: #B1A9CA;
+    --text-muted: #82779F;
+    --success: #34D399;
+    --danger: #F87171;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--bg-base);
+    color: var(--text-primary);
+    font-family: 'Plus Jakarta Sans', Inter, system-ui, sans-serif;
+    overflow-x: hidden;
+  }
+}
+
+/* Signature Background Effect from design.md */
+.hero-glow {
+  position: absolute;
+  top: -200px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 900px;
+  height: 500px;
+  background: radial-gradient(ellipse at center, rgba(124, 58, 237, 0.5) 0%, rgba(124, 58, 237, 0.15) 40%, transparent 70%);
+  filter: blur(80px);
+  pointer-events: none;
+  z-index: 0;
+  animation: glow-drift 20s ease-in-out infinite alternate;
+}
+
+@keyframes glow-drift {
+  0% {
+    transform: translateX(-50%) translateY(0px) scale(1);
+  }
+  100% {
+    transform: translateX(-50%) translateY(20px) scale(1.05);
+  }
+}
+
+.grid-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 600px; /* restrict to hero / header region as it fades to pure black */
+  background-image: 
+    linear-gradient(to right, rgba(167, 139, 250, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(167, 139, 250, 0.04) 1px, transparent 1px);
+  background-size: 40px 40px;
+  mask-image: linear-gradient(to bottom, black 60%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, black 60%, transparent 100%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Glowing Planet Arc Background */
+.planet-arc-container {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 1200px;
+  height: 650px;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.planet-arc {
+  position: absolute;
+  top: 155px; /* peaks behind the hero title badge */
+  left: 50%;
+  transform: translateX(-50%);
+  width: 720px; /* lower radius for sharper curved spherical rim */
+  height: 720px;
+  border-radius: 50%;
+  border: 2.5px solid #FFFFFF; /* Super bright white edge rim */
+  box-shadow: 
+    0 0 25px rgba(167, 139, 250, 0.95),
+    0 -15px 55px rgba(139, 92, 246, 0.85),
+    0 -30px 110px rgba(139, 92, 246, 0.5),
+    inset 0 15px 50px rgba(139, 92, 246, 0.7);
+  animation: planetPulse 8s infinite ease-in-out alternate;
+  filter: drop-shadow(0 0 15px rgba(167, 139, 250, 0.75));
+  opacity: 1;
+}
+
+@keyframes planetPulse {
+  0% {
+    transform: translateX(-50%) scale(1);
+    opacity: 0.9;
+    box-shadow: 
+      0 0 20px rgba(167, 139, 250, 0.85),
+      0 -12px 50px rgba(139, 92, 246, 0.75),
+      0 -25px 95px rgba(139, 92, 246, 0.4),
+      inset 0 15px 45px rgba(139, 92, 246, 0.6);
+  }
+  100% {
+    transform: translateX(-50%) scale(1.03);
+    opacity: 1;
+    box-shadow: 
+      0 0 35px rgba(167, 139, 250, 1),
+      0 -20px 75px rgba(139, 92, 246, 0.95),
+      0 -40px 130px rgba(139, 92, 246, 0.6),
+      inset 0 22px 65px rgba(139, 92, 246, 0.85);
+  }
+}
+
+/* Global Glass Rule */
+.glass {
+  background: rgba(26, 21, 46, 0.55);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 20px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.glass:hover {
+  transform: translateY(-4px);
+  border-color: rgba(167, 139, 250, 0.45);
+  box-shadow: 
+    0 12px 40px rgba(0, 0, 0, 0.5),
+    0 0 25px rgba(139, 92, 246, 0.25);
+}
+
+/* Ensure the fixed header navbar remains completely rigid and static on hover */
+header.glass:hover {
+  transform: translateX(-50%) !important;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35) !important;
+  border-color: rgba(255, 255, 255, 0.12) !important;
+}
+
+.glass-nested {
+  background: rgba(36, 29, 63, 0.65);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 16px;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.glass-nested:hover {
+  transform: translateY(-2px);
+  border-color: rgba(167, 139, 250, 0.35);
+  box-shadow: 0 8px 24px rgba(139, 92, 246, 0.2);
+}
+
+/* Interactive Cursor-Tracking Grid Glow */
+.interactive-grid-glow {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  pointer-events: none;
+  z-index: 2;
+  background-image: 
+    linear-gradient(to right, rgba(167, 139, 250, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(167, 139, 250, 0.08) 1px, transparent 1px);
+  background-size: 40px 40px;
+  mask-image: radial-gradient(300px circle at var(--mouse-x, -9999px) var(--mouse-y, -9999px), black 0%, transparent 80%);
+  -webkit-mask-image: radial-gradient(300px circle at var(--mouse-x, -9999px) var(--mouse-y, -9999px), black 0%, transparent 80%);
+}
+
+/* Scroll Reveal Smooth Transitions */
+.reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
