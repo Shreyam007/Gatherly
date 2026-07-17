@@ -15,8 +15,12 @@ const getEventRoster = async (req, res) => {
       return res.status(404).json({ message: 'Event not found' });
     }
 
-    // Verify authorization (Only event owner can manage roster)
-    if (event.createdBy.toString() !== userId) {
+    // Verify authorization (Only event owner or organizer/admin can manage roster)
+    if (
+      event.createdBy.toString() !== userId &&
+      req.user.role !== 'organizer' &&
+      req.user.role !== 'admin'
+    ) {
       return res.status(403).json({ message: 'Forbidden: Not authorized to view this roster' });
     }
 
@@ -51,7 +55,11 @@ const toggleManualCheckIn = async (req, res) => {
     }
 
     // Verify organizer permission
-    if (registration.event.createdBy.toString() !== userId) {
+    if (
+      registration.event.createdBy.toString() !== userId &&
+      req.user.role !== 'organizer' &&
+      req.user.role !== 'admin'
+    ) {
       return res.status(403).json({ message: 'Forbidden: Not authorized to check in participants' });
     }
 
@@ -98,7 +106,11 @@ const checkInViaHash = async (req, res) => {
     }
 
     // Verify organizer permissions
-    if (registration.event.createdBy.toString() !== userId) {
+    if (
+      registration.event.createdBy.toString() !== userId &&
+      req.user.role !== 'organizer' &&
+      req.user.role !== 'admin'
+    ) {
       return res.status(403).json({ message: 'Forbidden: Not authorized to scan tickets for this event' });
     }
 
